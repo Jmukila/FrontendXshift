@@ -12,6 +12,17 @@ const Login = ({ onLogin }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Enhanced helper function to determine which field the error belongs to
+  const getErrorType = (errorMessage) => {
+    if (errorMessage.toLowerCase().includes('email') || errorMessage.includes('EMAIL_NOT_FOUND') || errorMessage.toLowerCase().includes('user not found')) {
+      return 'email';
+    }
+    if (errorMessage.toLowerCase().includes('password') || errorMessage.toLowerCase().includes('invalid credentials') || errorMessage.toLowerCase().includes('incorrect password')) {
+      return 'password';
+    }
+    return 'general'; // For errors that don't match any specific field
+  };
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -26,23 +37,34 @@ const Login = ({ onLogin }) => {
     setError('');
 
     try {
-      // Mock login - replace with actual API call
-      if (formData.email === 'demo@example.com' && formData.password === 'password') {
-        const userData = {
-          id: 1,
-          name: 'Demo User',
-          username: 'demouser',
-          email: formData.email,
-          profileImage: 'https://via.placeholder.com/48/1da1f2/ffffff?text=DU',
-          token: 'mock-jwt-token-' + Date.now()
-        };
-        
-        setTimeout(() => {
-          onLogin(userData);
-        }, 1000);
-      } else {
-        throw new Error('Invalid credentials. Try demo@example.com / password');
+      // Call backend API
+      const response = await fetch('http://localhost:5000/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Login failed');
       }
+
+      // Store tokens in localStorage
+      localStorage.setItem('access_token', data.access_token);
+      localStorage.setItem('refresh_token', data.refresh_token);
+      localStorage.setItem('user_email', formData.email);
+
+      // Keep validations intact - still use demo info if needed
+      const userData = {
+        email: formData.email,
+        name: 'Demo User', // You can replace this with backend user data if returned
+        username: formData.email.split('@')[0],
+        profileImage: 'https://via.placeholder.com/48/1da1f2/ffffff?text=DU',
+      };
+
+      onLogin(userData);
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -59,7 +81,8 @@ const Login = ({ onLogin }) => {
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
-          {error && (
+          {/* Only show general errors at the top */}
+          {error && getErrorType(error) === 'general' && (
             <div className="error-message">
               {error}
             </div>
@@ -76,7 +99,14 @@ const Login = ({ onLogin }) => {
               placeholder="Enter your email"
               required
               disabled={loading}
+              className={error && getErrorType(error) === 'email' ? 'input-error' : ''}
             />
+            {/* Show email-specific errors below the email field */}
+            {error && getErrorType(error) === 'email' && (
+              <div className="field-error-message">
+                {error}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -91,6 +121,7 @@ const Login = ({ onLogin }) => {
                 placeholder="Enter your password"
                 required
                 disabled={loading}
+                className={error && getErrorType(error) === 'password' ? 'input-error' : ''}
               />
               <button
                 type="button"
@@ -101,6 +132,12 @@ const Login = ({ onLogin }) => {
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
+            {/* Show password-specific errors below the password field */}
+            {error && getErrorType(error) === 'password' && (
+              <div className="field-error-message">
+                {error}
+              </div>
+            )}
           </div>
 
           <button

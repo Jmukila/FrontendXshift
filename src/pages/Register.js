@@ -5,7 +5,7 @@ import './Auth.css';
 import axios from 'axios';  
 
 const Register = ({ onRegister }) => {
-  const navigate = useNavigate();  // ⬅️ hook for navigation
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',
     username: '',
@@ -17,6 +17,26 @@ const Register = ({ onRegister }) => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Enhanced helper function to determine which field the error belongs to
+  const getErrorType = (errorMessage) => {
+    if (errorMessage.toLowerCase().includes('email') || errorMessage.includes('EMAIL_EXISTS')) {
+      return 'email';
+    }
+    if (errorMessage.toLowerCase().includes('password') && errorMessage.toLowerCase().includes('match')) {
+      return 'confirmPassword'; // Password mismatch shows below confirm password field
+    }
+    if (errorMessage.toLowerCase().includes('password') && errorMessage.toLowerCase().includes('6 characters')) {
+      return 'password'; // Password length shows below password field
+    }
+    if (errorMessage.toLowerCase().includes('username')) {
+      return 'username';
+    }
+    if (errorMessage.toLowerCase().includes('name')) {
+      return 'name';
+    }
+    return 'general'; // For errors that don't match any specific field
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -51,7 +71,6 @@ const Register = ({ onRegister }) => {
     setError('');
 
      try {
-      // Call your Flask backend API
       const res = await axios.post("http://localhost:5000/signup", {
         name: formData.name,
         username: formData.username,
@@ -59,12 +78,9 @@ const Register = ({ onRegister }) => {
         password: formData.password
       });
 
-      // If backend returns success
       console.log("Signup response:", res.data);
-
-      
       alert("Signup successful! Please log in.");
-      navigate("/login");  // ⬅️ redirect to login page
+      navigate("/login");
 
     } catch (err) {
       console.error("Signup error:", err.response?.data || err.message);
@@ -73,7 +89,6 @@ const Register = ({ onRegister }) => {
       setLoading(false);
     }
   };
-
 
   return (
     <div className="auth-page">
@@ -84,7 +99,8 @@ const Register = ({ onRegister }) => {
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
-          {error && (
+          {/* Only show general errors at the top */}
+          {error && getErrorType(error) === 'general' && (
             <div className="error-message">
               {error}
             </div>
@@ -101,7 +117,14 @@ const Register = ({ onRegister }) => {
               placeholder="Enter your full name"
               required
               disabled={loading}
+              className={error && getErrorType(error) === 'name' ? 'input-error' : ''}
             />
+            {/* Show name-specific errors below the name field */}
+            {error && getErrorType(error) === 'name' && (
+              <div className="field-error-message">
+                {error}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -115,7 +138,14 @@ const Register = ({ onRegister }) => {
               placeholder="Choose a username"
               required
               disabled={loading}
+              className={error && getErrorType(error) === 'username' ? 'input-error' : ''}
             />
+            {/* Show username-specific errors below the username field */}
+            {error && getErrorType(error) === 'username' && (
+              <div className="field-error-message">
+                {error}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -129,7 +159,16 @@ const Register = ({ onRegister }) => {
               placeholder="Enter your email"
               required
               disabled={loading}
+              className={error && getErrorType(error) === 'email' ? 'input-error' : ''}
             />
+            {/* Show email-specific errors below the email field */}
+            {error && getErrorType(error) === 'email' && (
+              <div className="field-error-message">
+                {error === 'The user with the provided email already exists (EMAIL_EXISTS).' 
+                  ? 'This email is already registered. Try signing in instead.' 
+                  : error}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -144,6 +183,7 @@ const Register = ({ onRegister }) => {
                 placeholder="Create a password"
                 required
                 disabled={loading}
+                className={error && getErrorType(error) === 'password' ? 'input-error' : ''}
               />
               <button
                 type="button"
@@ -154,6 +194,12 @@ const Register = ({ onRegister }) => {
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
+            {/* Show password-specific errors below the password field */}
+            {error && getErrorType(error) === 'password' && (
+              <div className="field-error-message">
+                {error}
+              </div>
+            )}
           </div>
 
           <div className="form-group">
@@ -168,6 +214,7 @@ const Register = ({ onRegister }) => {
                 placeholder="Confirm your password"
                 required
                 disabled={loading}
+                className={error && getErrorType(error) === 'confirmPassword' ? 'input-error' : ''}
               />
               <button
                 type="button"
@@ -178,6 +225,12 @@ const Register = ({ onRegister }) => {
                 {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
+            {/* Show password mismatch errors below the confirm password field */}
+            {error && getErrorType(error) === 'confirmPassword' && (
+              <div className="field-error-message">
+                {error}
+              </div>
+            )}
           </div>
 
           <button

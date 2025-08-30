@@ -31,6 +31,7 @@
 }
 
 .home-right-sidebar {
+  columns: 800px;
   width: 350px;
   padding: 16px;
   background-color: var(--bg-primary);
@@ -39,6 +40,7 @@
 
 .tweets-container {
   background-color: var(--bg-primary);
+  justify-content: left;
 }
 
 .loading-spinner {
@@ -234,6 +236,10 @@
     max-width: none;
     border-right: none;
   }
+  
+  .home-page {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 600px) {
@@ -243,6 +249,7 @@
   
   .home-main {
     max-width: none;
+    width: 100%;
   }
   
   .home-header {
@@ -251,5 +258,9 @@
   
   .home-header h1 {
     font-size: 18px;
+  }
+  
+  .home-right-sidebar {
+    display: none;
   }
 }

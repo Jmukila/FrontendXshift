@@ -1,8 +1,8 @@
 .tweet-composer {
   display: flex;
   padding: 16px;
-  border-bottom: 1px solid #e1e8ed;
-  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
 }
 
 .composer-avatar {
@@ -29,14 +29,14 @@
   resize: none;
   font-size: 20px;
   line-height: 24px;
-  color: #0f1419;
+  color: var(--text-primary);
   background: transparent;
   margin-bottom: 12px;
   font-family: inherit;
 }
 
 .composer-textarea::placeholder {
-  color: #536471;
+  color: var(--text-secondary);
 }
 
 .image-preview {
@@ -95,14 +95,14 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  color: #1da1f2;
+  color: var(--accent-color);
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 .image-upload-btn:hover,
 .emoji-btn:hover {
-  background-color: rgba(29, 161, 242, 0.1);
+  background-color: var(--bg-secondary);
 }
 
 .image-upload-btn svg,
@@ -118,11 +118,11 @@
 
 .character-count {
   font-size: 14px;
-  color: #536471;
+  color: var(--text-secondary);
 }
 
 .character-count .over-limit {
-  color: #f4212e;
+  color: var(--danger-color);
 }
 
 .submit-btn {
@@ -134,17 +134,17 @@
 }
 
 .submit-btn.enabled {
-  background-color: #1da1f2;
+  background-color: var(--accent-color);
   color: white;
 }
 
 .submit-btn.enabled:hover {
-  background-color: #1a91da;
+  background-color: var(--accent-hover);
 }
 
 .submit-btn.disabled {
-  background-color: #e1e8ed;
-  color: #aab8c2;
+  background-color: var(--border-color);
+  color: var(--text-tertiary);
   cursor: not-allowed;
 }
 
