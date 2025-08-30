@@ -1,0 +1,261 @@
+.notifications-page {
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.page-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e1e8ed;
+  padding: 16px;
+  z-index: 10;
+}
+
+.page-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+  margin: 0;
+}
+
+.notifications-tabs {
+  display: flex;
+  border-bottom: 1px solid #e1e8ed;
+  background-color: #ffffff;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 16px;
+  background: none;
+  border: none;
+  color: #536471;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tab-btn:hover {
+  background-color: rgba(15, 20, 25, 0.1);
+  color: #0f1419;
+}
+
+.tab-btn.active {
+  color: #0f1419;
+  font-weight: 700;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #1da1f2;
+  border-radius: 2px 2px 0 0;
+}
+
+.notifications-list {
+  min-height: 200px;
+}
+
+.notification-item {
+  display: flex;
+  padding: 16px;
+  border-bottom: 1px solid #e1e8ed;
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.notification-item:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.notification-item.unread {
+  background-color: rgba(29, 161, 242, 0.05);
+}
+
+.notification-icon-wrapper {
+  margin-right: 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.notification-icon {
+  font-size: 16px;
+  color: #536471;
+}
+
+.notification-icon.like {
+  color: #f91880;
+}
+
+.notification-icon.retweet {
+  color: #00ba7c;
+}
+
+.notification-icon.reply {
+  color: #1da1f2;
+}
+
+.notification-icon.follow {
+  color: #1da1f2;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.notification-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 20px;
+  color: #0f1419;
+}
+
+.user-name {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.user-username {
+  color: #536471;
+  margin-right: 4px;
+}
+
+.action-text {
+  color: #536471;
+}
+
+.timestamp {
+  color: #536471;
+}
+
+.tweet-preview {
+  margin-left: 44px;
+  padding: 12px;
+  background-color: #f7f9fa;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 20px;
+  color: #536471;
+  border: 1px solid #e1e8ed;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: #536471;
+}
+
+.empty-icon {
+  font-size: 48px;
+  color: #e1e8ed;
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+  margin: 0 0 8px 0;
+}
+
+.empty-state span {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #536471;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e1e8ed;
+  border-top: 3px solid #1da1f2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 12px;
+  }
+  
+  .page-header h1 {
+    font-size: 18px;
+  }
+  
+  .tab-btn {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+  
+  .notification-item {
+    padding: 12px;
+  }
+  
+  .notification-icon-wrapper {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .notification-icon {
+    font-size: 14px;
+  }
+  
+  .user-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .tweet-preview {
+    margin-left: 40px;
+    padding: 10px;
+    font-size: 14px;
+  }
+}

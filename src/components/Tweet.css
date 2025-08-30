@@ -1,0 +1,194 @@
+.tweet {
+  display: flex;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  transition: background-color 0.2s ease;
+}
+
+.tweet:hover {
+  background-color: var(--bg-secondary);
+}
+
+.tweet-avatar {
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.avatar-image {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+}
+
+.tweet-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tweet-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.author-name {
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.author-name:hover {
+  text-decoration: underline;
+}
+
+.author-username {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.tweet-date {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.tweet-text {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  word-wrap: break-word;
+}
+
+.tweet-image {
+  margin-bottom: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.tweet-image img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.tweet-actions {
+  display: flex;
+  justify-content: space-between;
+  max-width: 425px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.action-btn:hover {
+  background-color: var(--bg-secondary);
+}
+
+.action-btn svg {
+  font-size: 18px;
+}
+
+.action-count {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Reply button */
+.reply-btn:hover {
+  color: var(--accent-color);
+}
+
+.reply-btn:hover svg {
+  color: var(--accent-color);
+}
+
+/* Retweet button */
+.retweet-btn:hover {
+  color: var(--success-color);
+}
+
+.retweet-btn:hover svg {
+  color: var(--success-color);
+}
+
+.retweet-btn.active {
+  color: var(--success-color);
+}
+
+.retweet-btn.active svg {
+  color: var(--success-color);
+}
+
+/* Like button */
+.like-btn:hover {
+  color: var(--danger-color);
+}
+
+.like-btn:hover svg {
+  color: var(--danger-color);
+}
+
+.like-btn.active {
+  color: var(--danger-color);
+}
+
+.like-btn.active svg {
+  color: var(--danger-color);
+}
+
+/* Share button */
+.share-btn:hover {
+  color: var(--accent-color);
+}
+
+.share-btn:hover svg {
+  color: var(--accent-color);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .tweet {
+    padding: 12px;
+  }
+  
+  .tweet-avatar {
+    margin-right: 8px;
+  }
+  
+  .avatar-image {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .tweet-text {
+    font-size: 15px;
+  }
+  
+  .tweet-actions {
+    max-width: 100%;
+  }
+  
+  .action-btn {
+    padding: 6px;
+  }
+  
+  .action-btn svg {
+    font-size: 16px;
+  }
+}
